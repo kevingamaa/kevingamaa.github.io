@@ -2,7 +2,7 @@
 
 Static Next.js site, adapted from the MIT-licensed *Marginalia Portfolio Template* (Kedhareswer Naidu).
 
-- `/` English · `/pt/` Português
+- `/` Português (default) · `/en/` English
 - Content: `content/en.ts`, `content/pt.ts` (shared facts, links, images in `content/shared.ts`)
 - Component: `components/Portfolio.tsx`
 - Photos: `public/img/` · CVs: `public/cv/`

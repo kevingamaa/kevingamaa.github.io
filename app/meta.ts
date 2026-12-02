@@ -13,13 +13,13 @@ export function meta(lang: "en" | "pt"): Metadata {
   const description = en
     ? "Tech Lead and Senior Software Engineer with 9+ years in Node.js and TypeScript: architecture, microservices, AI/LLM and technical leadership. Co-founder of Mundo XU. Open to Tech Lead, Senior Engineer and engineering leadership roles."
     : "Tech Lead e Engenheiro de Software Sênior com mais de 9 anos em Node.js e TypeScript: arquitetura, microsserviços, IA/LLM e liderança técnica. Co-founder do Mundo XU. Aberto a posições de Tech Lead, Engenheiro Sênior e liderança em engenharia."
-  const path = en ? "/" : "/pt/"
+  const path = en ? "/en/" : "/"
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
     authors: [{ name: "V. Kevin Ferreira" }],
-    alternates: { canonical: path, languages: { en: "/", "pt-BR": "/pt/" } },
+    alternates: { canonical: path, languages: { "pt-BR": "/", en: "/en/", "x-default": "/" } },
     openGraph: {
       type: "profile",
       title,

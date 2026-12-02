@@ -16,7 +16,7 @@ const toolNotes = [
 
 export const en: PortfolioProps = {
   lang: "en",
-  alt: { label: "PT", href: "/pt/", title: "Ver em português" },
+  alt: { label: "PT", href: "/", title: "Ver em português" },
   t: {
     scroll: "scroll",
     skills: "Skills",

@@ -20,7 +20,7 @@ const media = (i: number) => en.projects[i].media
 
 export const pt: PortfolioProps = {
   lang: "pt",
-  alt: { label: "EN", href: "/", title: "View in English" },
+  alt: { label: "EN", href: "/en/", title: "View in English" },
   t: {
     scroll: "role",
     skills: "Competências",

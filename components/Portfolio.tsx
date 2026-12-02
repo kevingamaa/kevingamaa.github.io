@@ -938,6 +938,18 @@ const CSS = `
   .mgn-cover-meta>:last-child{display:none}
   .mgn-pill{font-size:12px}
 }
+/* floating language switch */
+.mgn-langfloat{position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:80;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 12px;border-radius:999px;background:var(--mgn-ink);color:#f3eee5;box-shadow:0 14px 34px -12px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08) inset;font-family:var(--mgn-body);font-size:13px;font-weight:500;letter-spacing:.06em;animation:mgn-lang-in .8s cubic-bezier(.2,.9,.2,1.2) 1.2s both}
+.mgn-langfloat::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--mgn-pen);opacity:0;animation:mgn-lang-ring 2.4s ease-out 2s 3;pointer-events:none}
+.mgn-langfloat-globe{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;margin-right:4px;opacity:.85}
+.mgn-langfloat-opt{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;color:inherit;text-decoration:none;transition:background .25s,color .25s}
+.mgn-langfloat-opt[data-on=true]{background:var(--mgn-pen);color:#fff}
+.mgn-langfloat a.mgn-langfloat-opt:hover,.mgn-langfloat a.mgn-langfloat-opt:focus-visible{background:rgba(255,255,255,.14)}
+.mgn-langfloat-name{font-weight:300;letter-spacing:0;opacity:.8}
+@keyframes mgn-lang-in{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes mgn-lang-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (max-width:520px){.mgn-langfloat-name{display:none}}
+@media (prefers-reduced-motion:reduce){.mgn-langfloat,.mgn-langfloat::before{animation:none}}
 `
 
 /* ------------------------------------------------------------- primitives */
@@ -2202,9 +2214,6 @@ function Chrome({ year, docLabel, name, items, secRef, onJump, alt, t }: {
             <span className="mgn-bar-sec" ref={secRef}>
               {items[0] ? items[0].label.toLowerCase() : ""}
             </span>
-            <a className="mgn-bar-lang" href={alt.href} hrefLang={alt.label.toLowerCase()} title={alt.title}>
-              {alt.label}
-            </a>
           </span>
           <span className="mgn-progress" />
         </div>
@@ -2239,6 +2248,34 @@ function Chrome({ year, docLabel, name, items, secRef, onJump, alt, t }: {
         </nav>
       </div>
     </>
+  )
+}
+
+/** A floating language switch, bottom-right, always in reach. */
+function LangFloat({ lang, alt }: { lang: "en" | "pt"; alt: PortfolioProps["alt"] }) {
+  const opts = [
+    { code: "PT", name: "Português", on: lang === "pt" },
+    { code: "EN", name: "English", on: lang === "en" },
+  ]
+  return (
+    <nav className="mgn-langfloat" aria-label={lang === "pt" ? "Idioma" : "Language"}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="mgn-langfloat-globe">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+      </svg>
+      {opts.map((o) =>
+        o.on ? (
+          <span key={o.code} className="mgn-langfloat-opt" data-on="true" aria-current="true" title={o.name}>
+            {o.code}
+          </span>
+        ) : (
+          <a key={o.code} className="mgn-langfloat-opt" href={alt.href} hrefLang={o.code === "PT" ? "pt-BR" : "en"} title={alt.title}>
+            {o.code}
+            <span className="mgn-langfloat-name">{o.name}</span>
+          </a>
+        ),
+      )}
+    </nav>
   )
 }
 
@@ -2504,6 +2541,7 @@ export default function Portfolio(props: PortfolioProps) {
     <div ref={rootRef} className={"mgn-root" + (className ? " " + className : "")} style={style} lang={props.lang === "pt" ? "pt-BR" : "en"}>
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style>{CSS}</style>
+      <LangFloat lang={props.lang} alt={props.alt} />
       <Chrome year={year} docLabel={docLabel} name={name} items={items} secRef={secRef} onJump={jump} alt={props.alt} t={t} />
       {sheets.map(({ info, kind, i }) => {
         switch (kind) {
